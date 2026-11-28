@@ -8,7 +8,6 @@ interface Props {
   editionName: string;
   screenshot: ImageMetadata;
   screenshotDark?: ImageMetadata;
-  aspectClass?: string;
   description: string;
   version: string;
 }
@@ -18,7 +17,6 @@ const {
   editionName,
   screenshot,
   screenshotDark,
-  aspectClass = "aspect-[3/2]",
   description,
   version,
 } = Astro.props;
@@ -30,8 +28,7 @@ const displayName = editionDisplayName ?? editionName;
   <Image
     src={screenshot}
     alt={`Ultramarine ${displayName} Screenshot`}
-    class={`w-full ${aspectClass} object-cover ${screenshotDark ? "dark:hidden" : ""}`}
-    width={480}
+    class={`w-full h-auto ${screenshotDark ? "dark:hidden" : ""}`}
     loading="lazy"
   />
   {
@@ -39,8 +36,7 @@ const displayName = editionDisplayName ?? editionName;
       <Image
         src={screenshotDark}
         alt={`Ultramarine ${displayName} Screenshot`}
-        class={`w-full ${aspectClass} object-cover hidden dark:block`}
-        width={480}
+        class="w-full h-auto hidden dark:block"
         loading="lazy"
       />
     )

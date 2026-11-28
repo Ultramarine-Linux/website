@@ -3,7 +3,7 @@ import { Picture } from "astro:assets";
 import CommitCard from "../CommitCard.astro";
 import Link from "../Link.astro";
 import currentComputerImage from "../../assets/43/screenshots/plasma-dark.webp";
-import workImage from "../../assets/42/marketing/work.webp";
+import workImage from "../../assets/45/screenshots/plasma-build-dark-16-10.webp";
 import runImage from "../../assets/43/screenshots/xfce-dark.webp";
 import { makeT } from "../../i18n.ts";
 import { CarouselWrapper } from "./CarouselWrapper";
@@ -43,7 +43,7 @@ const t = makeT(Astro.params.lang ?? "en");
       layout="constrained"
       src={workImage}
       formats={["avif", "webp"]}
-      alt="Screenshot of an Ultramarine GNOME system using Libreoffice"
+      alt="Screenshot of an Ultramarine Plasma system"
       loading="eager"
     />
   </div>

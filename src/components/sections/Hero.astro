@@ -1,12 +1,9 @@
 ---
 import DownloadIcon from "../icons/DownloadIcon.svg";
 import { Picture } from "astro:assets";
-import xfceScreenshot from "../../assets/44/screenshots/xfce.webp";
-import gnomeScreenshot from "../../assets/44/screenshots/gnome.webp";
-import plasmaScreenshot from "../../assets/44/screenshots/plasma.webp";
-import xfceScreenshotDark from "../../assets/44/screenshots/xfce.webp";
-import gnomeScreenshotDark from "../../assets/44/screenshots/gnome.webp";
-import plasmaScreenshotDark from "../../assets/44/screenshots/plasma.webp";
+import plasmaBuildScreenshot from "../../assets/45/screenshots/plasma-build-dark-16-10.webp";
+import plasmaCreateScreenshot from "../../assets/45/screenshots/plasma-create-dark-16-10.webp";
+import plasmaBaseScreenshot from "../../assets/45/screenshots/plasma-base-light-16-10.webp";
 import { getLocalizedPath, makeT } from "../../i18n";
 const t = makeT(Astro.params.lang);
 ---
@@ -17,9 +14,7 @@ const t = makeT(Astro.params.lang);
 >
   <div id="hero-left" class="max-w-2xl mr-8 mt-10 lg:mt-12 mb-16 lg:mb-0">
     <div class="text-bg-container">
-      <h1
-        class="hero-text font-bold text-4xl lg:text-5xl sm:text-6xl mb-2 leading-loose block"
-      >
+      <h1 class="hero-text font-bold text-4xl lg:text-5xl sm:text-6xl mb-2 leading-loose block">
         {t("hero.slogan")}
       </h1>
     </div>
@@ -32,9 +27,7 @@ const t = makeT(Astro.params.lang);
       class="flex flex-col md:flex-row gap-2 md:gap-6 mt-4 md:mt-8"
     >
       <a href={getLocalizedPath(Astro.params.lang, "/download")}>
-        <button
-          class="flex flex-row gap-2 items-center justify-center px-6 py-2 bg-accent-700 rounded-xl text-gray-50 hover:bg-accent-800 text-lg transition-colors"
-        >
+        <button class="flex flex-row gap-2 items-center justify-center px-6 py-2 bg-accent-700 rounded-xl text-gray-50 hover:bg-accent-800 text-lg transition-colors">
           <DownloadIcon />
           <span class="font-medium">{t("hero.get")}</span>
         </button>
@@ -46,54 +39,30 @@ const t = makeT(Astro.params.lang);
     <div class="relative">
       <div class="absolute top-20 ltr:right-36 rtl:left-36 -rotate-12 w-[400px]">
         <Picture
-          src={xfceScreenshot}
-          alt="Screenshot of Ultramarine Xfce in light mode"
+          src={plasmaBuildScreenshot}
+          alt="Screenshot of Ultramarine Plasma in dark mode"
           formats={["avif", "webp"]}
-          class="rounded-lg dark:hidden"
-          width="400"
-          layout="fixed"
-        />
-        <Picture
-          src={xfceScreenshotDark}
-          alt="Screenshot of Ultramarine Xfce in dark mode"
-          formats={["avif", "webp"]}
-          class="rounded-lg hidden dark:block"
+          class="rounded-lg"
           width="400"
           layout="fixed"
         />
       </div>
       <div class="absolute top-6 ltr:-right-4 rtl:-left-4 rotate-[8deg] w-[400px]">
         <Picture
-          src={gnomeScreenshot}
-          alt="Screenshot of Ultramarine GNOME in light mode"
+          src={plasmaCreateScreenshot}
+          alt="Screenshot of Ultramarine Plasma in dark mode"
           formats={["avif", "webp"]}
-          class="rounded-lg hidden dark:block"
-          width="400"
-          layout="fixed"
-        />
-        <Picture
-          src={gnomeScreenshotDark}
-          alt="Screenshot of Ultramarine GNOME in dark mode"
-          formats={["avif", "webp"]}
-          class="rounded-lg dark:hidden"
+          class="rounded-lg"
           width="400"
           layout="fixed"
         />
       </div>
       <div class="absolute top-40 ltr:right-8 rtl:left-8 rotate-2 w-[400px]">
         <Picture
-          src={plasmaScreenshot}
+          src={plasmaBaseScreenshot}
           alt="Screenshot of Ultramarine Plasma in light mode"
           formats={["avif", "webp"]}
-          class="rounded-lg dark:hidden"
-          width="400"
-          layout="fixed"
-        />
-        <Picture
-          src={plasmaScreenshotDark}
-          alt="Screenshot of Ultramarine Plasma in dark mode"
-          formats={["avif", "webp"]}
-          class="rounded-lg hidden dark:block"
+          class="rounded-lg"
           width="400"
           layout="fixed"
         />

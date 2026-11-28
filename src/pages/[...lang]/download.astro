@@ -4,14 +4,18 @@ import DownloadCard from "../../components/DownloadCard.astro";
 import FedoraMigrationScript from "../../components/FedoraMigrationScript.astro";
 import SmallDownloadCard from "../../components/SmallDownloadCard.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import plasmaHeroScreenshot from "../../assets/45/screenshots/plasma-hero-light.webp";
-import plasmaCreateScreenshot from "../../assets/45/screenshots/plasma-create-light.webp";
-import plasmaCreateScreenshotDark from "../../assets/45/screenshots/plasma-create-dark.webp";
-import plasmaBuildScreenshot from "../../assets/45/screenshots/plasma-build-light.webp";
+import plasmaHeroScreenshot from "../../assets/45/screenshots/plasma-base-light-16-10.webp";
+import plasmaHeroScreenshotDark from "../../assets/45/screenshots/plasma-base-dark-16-10.webp";
+import plasmaCreateScreenshot from "../../assets/45/screenshots/plasma-create-light-16-10.webp";
+import plasmaCreateScreenshotDark from "../../assets/45/screenshots/plasma-create-dark-16-10.webp";
+import plasmaBuildScreenshot from "../../assets/45/screenshots/plasma-build-light-16-10.webp";
+import plasmaBuildScreenshotDark from "../../assets/45/screenshots/plasma-build-dark-16-10.webp";
 import plasmaPlayScreenshot from "../../assets/42/screenshots/plasma.webp";
 import plasmaPlayScreenshotDark from "../../assets/42/screenshots/plasma-dark.webp";
-import gnomeScreenshot from "../../assets/45/screenshots/gnome.webp";
+import gnomeScreenshot from "../../assets/45/screenshots/gnome-light.webp";
+import gnomeScreenshotDark from "../../assets/45/screenshots/gnome-dark.webp";
 import xfceScreenshot from "../../assets/45/screenshots/xfce-light.webp";
+import xfceScreenshotDark from "../../assets/45/screenshots/xfce-dark.webp";
 import niriScreenshot from "../../assets/45/screenshots/niri-light.webp";
 import niriScreenshotDark from "../../assets/45/screenshots/niri-dark.webp";
 import Windows from "~icons/fa6-brands/windows";
@@ -35,7 +39,7 @@ export const getStaticPaths = makeGetStaticPaths(i18nya);
         editionName="Plasma"
         subtitle={t("download.latestRelease", { version, codename })}
         screenshots={[
-          { src: plasmaHeroScreenshot, alt: "Ultramarine Plasma desktop" },
+          { src: plasmaHeroScreenshot, dark: plasmaHeroScreenshotDark, alt: "Ultramarine Plasma desktop" },
           {
             src: plasmaCreateScreenshot,
             dark: plasmaCreateScreenshotDark,
@@ -47,6 +51,7 @@ export const getStaticPaths = makeGetStaticPaths(i18nya);
           },
           {
             src: plasmaBuildScreenshot,
+            dark: plasmaBuildScreenshotDark,
             alt: "Ultramarine Plasma desktop",
             caption: {
               title: t("download.plasmaFeature2Title"),
@@ -74,6 +79,7 @@ export const getStaticPaths = makeGetStaticPaths(i18nya);
         <DownloadCard
           editionName="GNOME"
           screenshot={gnomeScreenshot}
+          screenshotDark={gnomeScreenshotDark}
           description={t("download.gnomeDescription")}
           version={version}
         />
@@ -82,7 +88,6 @@ export const getStaticPaths = makeGetStaticPaths(i18nya);
           editionName="niri"
           screenshot={niriScreenshot}
           screenshotDark={niriScreenshotDark}
-          aspectClass="aspect-[16/10]"
           description={t("download.niriDescription")}
           version={version}
         />
@@ -90,7 +95,7 @@ export const getStaticPaths = makeGetStaticPaths(i18nya);
         <DownloadCard
           editionName="Xfce"
           screenshot={xfceScreenshot}
-          aspectClass="aspect-[16/10]"
+          screenshotDark={xfceScreenshotDark}
           description={t("download.xfceDescription")}
           version={version}
         />

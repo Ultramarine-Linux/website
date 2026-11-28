@@ -58,16 +58,14 @@ const {
             <Image
               src={shot.src}
               alt={shot.alt}
-              class={`w-full aspect-[3/2] object-cover rounded-xl shadow-2xl ring-1 ring-white/10 ${shot.dark ? "dark:hidden" : ""}`}
-              width={1200}
+              class={`w-full h-auto rounded-xl shadow-2xl ring-1 ring-white/10 ${shot.dark ? "dark:hidden" : ""}`}
               loading="eager"
             />
             {shot.dark && (
               <Image
                 src={shot.dark}
                 alt={shot.alt}
-                class="w-full aspect-[3/2] object-cover rounded-xl shadow-2xl ring-1 ring-white/10 hidden dark:block"
-                width={1200}
+                class="w-full h-auto rounded-xl shadow-2xl ring-1 ring-white/10 hidden dark:block"
                 loading="eager"
               />
             )}
@@ -84,16 +82,14 @@ const {
                 <Image
                   src={shot.src}
                   alt={shot.alt}
-                  class={`w-full aspect-[3/2] object-cover rounded-lg shadow-xl ring-1 ring-white/10 ${shot.dark ? "dark:hidden" : ""}`}
-                  width={600}
+                  class={`w-full h-auto rounded-lg shadow-xl ring-1 ring-white/10 ${shot.dark ? "dark:hidden" : ""}`}
                   loading="lazy"
                 />
                 {shot.dark && (
                   <Image
                     src={shot.dark}
                     alt={shot.alt}
-                    class="w-full aspect-[3/2] object-cover rounded-lg shadow-xl ring-1 ring-white/10 hidden dark:block"
-                    width={600}
+                    class="w-full h-auto rounded-lg shadow-xl ring-1 ring-white/10 hidden dark:block"
                     loading="lazy"
                   />
                 )}
