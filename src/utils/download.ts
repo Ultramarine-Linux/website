@@ -17,5 +17,15 @@ export const downloadLink = (
     return `/fyra-images/images/ultramarine/${version}/${edition}-base-disk-aarch64.img.zst`;
   }
 
-  return `/fyra-images/isos/ultramarine/${version}/ultramarine-${edition}-${version}-${device === "generic" ? `live${installer === "anaconda" ? "-anaconda" : ""}` : device}-${arch}.iso`;
+  const base = `/fyra-images/isos/ultramarine/${version}`;
+
+  if (version === "43") {
+    return `${base}/ultramarine-${edition}-${version}-${device === "generic" ? `live${installer === "anaconda" ? "-anaconda" : ""}` : device}-${arch}.iso`;
+  }
+
+  const name = [device === "generic" ? null : device, edition === "plasma" ? null : edition, version]
+    .filter(Boolean)
+    .join("-");
+
+  return `${base}/ultramarine-${name}-${device === "generic" ? "live-anaconda-" : ""}${arch}.iso`;
 }
