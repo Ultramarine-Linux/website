@@ -6,7 +6,7 @@
 ver="0.2.0"
 # Oldest repo we provide is um41
 MINIMUM_RELEASEVER=41
-MAXIMUM_RELEASEVER=44
+MAXIMUM_RELEASEVER=45
 set -euo pipefail
 
 trace() {
