@@ -140,7 +140,7 @@ elif [[ ${os_variant} = "xfce" ]]; then
   trace sudo dnf group remove -y xfce-desktop-environment
 elif [[ ${os_variant} = "container" ]]; then
   echo ' ... Detected Fedora Container'
-    echo "If your environment supports using custom images, you can use the Ultramarine Container instead by pulling ghcr.io/ultramarine-linux/ultramarine:${os_version}"
+  echo "If your environment supports using custom images, you can use the Ultramarine Container instead by pulling ghcr.io/ultramarine-linux/ultramarine:${os_version}"
   trace sudo dnf swap -y fedora-release-common ultramarine-release-identity-container --allowerasing
 else # If the variant is unknown or doesn't have an equivalent in Ultramarine
   echo ' ... Falling back to `ultramarine-release-common`'
@@ -160,17 +160,21 @@ echo
 echo '┏━━━           ──────  '
 echo '  Migration Complete!  '
 echo '  ──────           ━━━┛'
-echo "You may now reboot your system.
-The next Linux kernel update will make your system entry appear as Ultramarine, but now you're already running Ultramarine."
-echo
 
-read -n 1 -p "□ Would you like to also generate a new initramfs? (generate an Ultramarine boot entry) (y/N) " -r REPLY
-
-if [[ ${REPLY} =~ ^[Yy]$ ]]; then
+if [[ ${os_variant} != "container" ]]; then
+  echo "You may now reboot your system.
+  The next Linux kernel update will make your system entry appear as Ultramarine, but now you're already running Ultramarine."
   echo
-  echo "■ Generating new initramfs..."
-  trace sudo dracut -f
-  echo "New initramfs generated."
+
+
+  read -n 1 -p "□ Would you like to also generate a new initramfs? (generate an Ultramarine boot entry) (y/N) " -r REPLY
+
+  if [[ ${REPLY} =~ ^[Yy]$ ]]; then
+    echo
+    echo "■ Generating new initramfs..."
+    trace sudo dracut -f
+    echo "New initramfs generated."
+  fi
 fi
 
 echo
