@@ -1,0 +1,56 @@
+---
+import { makeT } from "../../i18n";
+
+const t = makeT(Astro.params.lang);
+---
+
+<!-- TODO: change this to something different maybe -->
+<div class="max-w-(--breakpoint-2xl) mx-auto px-8 md:px-16">
+  <h2 class="text-2xl md:text-4xl font-bold py-10 text-center">
+    {t("comments.loved")}
+  </h2>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
+    <a
+      href="https://www.zdnet.com/article/ultramarine-linux-flagship-is-a-contender-for-desktop-of-the-year/"
+      class="flex flex-col justify-between items-start bg-gray-200 dark:bg-gray-900 py-8 px-12 rounded-xl border border-gray-800"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <blockquote
+        class="lg:text-lg"
+        cite="https://www.zdnet.com/article/ultramarine-linux-flagship-is-a-contender-for-desktop-of-the-year/"
+      >
+        {t("comments.1")}
+      </blockquote>
+      <p class="pt-4 text-gray-400">{t("comments.1a")}</p>
+    </a>
+    <a
+      href="https://news.itsfoss.com/ultramarine-linux-40-release/"
+      class="flex flex-col justify-between items-start bg-gray-200 dark:bg-gray-900 py-8 px-12 rounded-xl border border-gray-800"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <blockquote
+        class="lg:text-lg"
+        cite="https://news.itsfoss.com/ultramarine-linux-40-release/"
+      >
+        {t("comments.2")}
+      </blockquote>
+      <p class="pt-4 text-gray-400">{t("comments.2a")}</p>
+    </a>
+    <a
+      href="https://youtu.be/N7pfVVAc7NY?si=pXzxvIP-hsmz8YP-"
+      class="flex flex-col justify-between items-start bg-gray-200 dark:bg-gray-900 py-8 px-12 rounded-xl border border-gray-800"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <blockquote
+        class="lg:text-lg"
+        cite="https://www.youtube.com/watch?v=AX7fgbjkGY4"
+      >
+        {t("comments.3")}
+      </blockquote>
+      <p class="pt-4 text-gray-400">{t("comments.3a")}</p>
+    </a>
+  </div>
+</div>

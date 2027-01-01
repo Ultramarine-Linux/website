@@ -1,0 +1,26 @@
+---
+import ArrowRight from "~icons/bi/arrow-right";
+import { getLocalizedPath, makeT } from "../i18n";
+
+const t = makeT(Astro.params.lang);
+const page = Astro.url.pathname
+  .replace(/\/+$/, "")
+  .split("/")
+  .pop();
+const hidden = page === "new-year" || page === "thank-you";
+---
+
+{!hidden && (
+  <a
+    href={getLocalizedPath(Astro.params.lang, "/new-year")}
+    class="group flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 w-full px-4 py-2 bg-accent-700 hover:bg-accent-800 text-sm text-center text-gray-50 transition-colors"
+  >
+    <span>{t("banner.text")}</span>
+    <span class="flex shrink-0 items-center gap-1 font-semibold whitespace-nowrap">
+      {t("banner.link")}
+      <ArrowRight
+        className="w-3.5 h-3.5 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 rtl:-scale-x-100"
+      />
+    </span>
+  </a>
+)}

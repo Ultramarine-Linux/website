@@ -1,0 +1,57 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  title: string;
+  description: string;
+  screenshot: ImageMetadata;
+  screenshotDark?: ImageMetadata;
+  alt: string;
+  reverse?: boolean;
+}
+
+const { title, description, screenshot, screenshotDark, alt, reverse } =
+  Astro.props;
+---
+
+<section class="w-full">
+  <div class="grid grid-cols-1 lg:grid-cols-9 gap-8 lg:gap-12 items-center">
+    <div class={`lg:col-span-4 flex flex-col gap-4 ${reverse ? "lg:order-2" : ""}`}>
+      <h2 class="reason-title w-fit text-4xl md:text-6xl lg:text-5xl xl:text-6xl font-bold pb-1">
+        {title}
+      </h2>
+      <p class="text-base md:text-lg text-gray-300">{description}</p>
+      <slot />
+    </div>
+
+    <div class={`lg:col-span-5 ${reverse ? "lg:order-1" : ""}`}>
+      <Image
+        src={screenshot}
+        alt={alt}
+        class={`w-full h-auto rounded-xl shadow-2xl ring-1 ring-white/10 ${screenshotDark ? "dark:hidden" : ""}`}
+        loading="lazy"
+      />
+      {
+        screenshotDark && (
+          <Image
+            src={screenshotDark}
+            alt={alt}
+            class="w-full h-auto rounded-xl shadow-2xl ring-1 ring-white/10 hidden dark:block"
+            loading="lazy"
+          />
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .reason-title {
+    background-image: url("/texture.avif");
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+</style>
