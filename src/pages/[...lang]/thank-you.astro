@@ -4,7 +4,6 @@ import BookIcon from "~icons/fluent/book-16-filled";
 import CommunityGrid from "../../components/CommunityGrid.astro";
 import { Image } from "astro:assets";
 import mizuki from "../../assets/mizuki.webp";
-import valleyBowl from "../../assets/43/backgrounds/valley-bowl.webp";
 import Trans from "../../components/Trans";
 import i18nya, { makeT } from "../../i18n";
 import { makeGetStaticPaths } from "astro-i18nya";
@@ -55,9 +54,12 @@ export const getStaticPaths = makeGetStaticPaths(i18nya);
       <!-- TODO: wonder if there's a way we can make this look good on mobile -->
       <!-- people aren't really downloading on mobile anyways, so this should be fine for now -->
       <div
-        class={`group bg-cover rounded-r-xl w-full relative hidden md:block`}
-        style={{ backgroundImage: `url(${valleyBowl.src})` }}
+        class={`group bg-[#0f1120] rounded-r-xl w-full relative hidden md:block`}
       >
+        <canvas
+          data-fireworks
+          class="absolute inset-0 w-full h-full rounded-r-xl pointer-events-none"
+          aria-hidden="true"></canvas>
         <div
           class="w-full h-full bg-linear-to-r from-gray-900 via-transparent to-transparent absolute"
         >
@@ -80,6 +82,11 @@ export const getStaticPaths = makeGetStaticPaths(i18nya);
 <script>
   import { hover, animate, spring } from "motion";
   import { downloadLink } from "../../utils/download";
+  import { Fireworks } from "../../utils/fireworks";
+
+  document
+    .querySelectorAll<HTMLCanvasElement>("canvas[data-fireworks]")
+    .forEach((canvas) => new Fireworks(canvas, { interval: [700, 1600] }));
 
   document.addEventListener("DOMContentLoaded", () => {
     const urlParams = new URLSearchParams(window.location.search);

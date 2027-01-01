@@ -6,7 +6,8 @@ const t = makeT(Astro.params.lang);
 
 import Hero from "../../components/sections/Hero.astro";
 import WhyUltramarine from "../../components/sections/WhyUltramarine.astro";
-import TestimonialsAndFAQs from "../../components/sections/TestimonialsAndFAQs.astro";
+import Testimonials from "../../components/sections/Testimonials.astro";
+import FAQs from "../../components/sections/FAQs.astro";
 import FedoraMigrationScriptDialog from "../../components/sections/FedoraMigrationScriptDialog.astro";
 
 import DownloadIcon from "../../components/icons/DownloadIcon.svg";
@@ -39,7 +40,10 @@ export const getStaticPaths = makeGetStaticPaths(i18nya);
         <UmDivider class="w-full" preserveAspectRatio="xMidYMax meet" />
       </div>
 
-      <TestimonialsAndFAQs lang={Astro.params.lang} />
+      <div class="bg-[#0f1120]">
+        <Testimonials />
+        <FAQs />
+      </div>
 
       <div>
         <div

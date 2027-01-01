@@ -1,0 +1,239 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CampaignReason from "../../components/CampaignReason.astro";
+import FAQs from "../../components/sections/FAQs.astro";
+import Trans from "../../components/Trans";
+import DownloadIcon from "../../components/icons/DownloadIcon.svg";
+import ArrowDown from "~icons/bi/arrow-down";
+import i18nya, { makeT, getLocalizedPath } from "../../i18n.ts";
+import { makeGetStaticPaths } from "astro-i18nya";
+
+import reason1Screenshot from "../../assets/45/screenshots/plasma-base-light-16-10.webp";
+import reason2Screenshot from "../../assets/45/screenshots/plasma-build-light-16-10.webp";
+import reason2ScreenshotDark from "../../assets/newyear/accents.webp";
+import reason3Screenshot from "../../assets/newyear/apps.webp";
+
+const t = makeT(Astro.params.lang);
+const lang = Astro.params.lang;
+
+export const getStaticPaths = makeGetStaticPaths(i18nya);
+
+const reasons = [
+  {
+    title: t("newYear.reason1Title"),
+    description: t("newYear.reason1Text"),
+    screenshot: reason1Screenshot,
+    alt: "Ultramarine Plasma desktop",
+  },
+  {
+    title: t("newYear.reason2Title"),
+    description: t("newYear.reason2Text"),
+    screenshot: reason2Screenshot,
+    screenshotDark: reason2ScreenshotDark,
+    alt: "Ultramarine Plasma desktop with apps open",
+  },
+  {
+    title: t("newYear.reason3Title"),
+    description: t("newYear.reason3Text"),
+    screenshot: reason3Screenshot,
+    alt: "Playing a game on Ultramarine",
+  },
+];
+
+const faqs = [1, 2, 3, 4, 5, 6].map((n) => ({
+  q: t(`newYear.faq${n}` as any),
+  a: t(`newYear.faq${n}a` as any),
+}));
+
+const steps = [1, 2, 3, 4].map((n) => ({
+  n,
+  title: t(`newYear.step${n}Title` as any),
+  text: t(`newYear.step${n}Text` as any),
+}));
+---
+
+<BaseLayout>
+  <section
+    id="new-year-hero"
+    class="relative overflow-hidden min-h-svh flex items-center justify-center"
+  >
+    <canvas
+      data-fireworks
+      class="absolute inset-0 w-full h-full pointer-events-none"
+      aria-hidden="true"
+    ></canvas>
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent to-gray-950 pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col items-center text-center px-8 py-24">
+      <h1 class="hero-text inline-flex flex-col font-black uppercase tracking-tight whitespace-nowrap text-[min(16vw,8rem)] leading-none">
+        <span>{t("newYear.heroLine1")}</span>
+        <span class="flex items-baseline justify-between gap-[0.2em]">
+          {t("newYear.heroLine2")}
+          <img
+            src="/ultramarine-logo.svg"
+            alt=""
+            class="relative top-[0.06em] h-[0.84em] w-auto"
+          />
+        </span>
+      </h1>
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-6 mt-10">
+        <a
+          href={getLocalizedPath(lang, "/download")}
+          data-fireworks-link
+          class="flex flex-row gap-2 items-center justify-center px-6 py-2 bg-accent-700 rounded-xl text-gray-50 hover:bg-accent-800 text-lg font-medium transition-colors"
+        >
+          <DownloadIcon />
+          {t("newYear.getStarted")}
+        </a>
+        <a
+          href="#how-to-switch"
+          class="flex items-center justify-center px-6 py-2 rounded-xl text-gray-100 ring-1 ring-white/20 hover:bg-white/10 text-lg font-medium transition-colors"
+        >
+          {t("newYear.howToSwitch")}
+        </a>
+      </div>
+    </div>
+
+    <a
+      href="#reasons"
+      aria-label={t("newYear.reasonsTitle")}
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-gray-400 hover:text-gray-100 transition-colors"
+    >
+      <ArrowDown className="size-8 motion-safe:animate-bounce" />
+    </a>
+  </section>
+
+  <div id="reasons" class="max-w-(--breakpoint-xl) mx-auto px-8 md:px-16 py-24">
+    <h2 class="text-3xl md:text-4xl font-bold mb-16">
+      {t("newYear.reasonsTitle")}
+    </h2>
+    <div class="flex flex-col gap-24 lg:gap-32">
+      {reasons.map((reason, i) => (
+        <CampaignReason reverse={i % 2 === 1} {...reason} />
+      ))}
+    </div>
+  </div>
+
+  <section
+    id="how-to-switch"
+    class="relative overflow-hidden bg-[#0f1120] py-24"
+  >
+    <canvas
+      data-fireworks="calm"
+      class="absolute inset-0 w-full h-full pointer-events-none"
+      aria-hidden="true"
+    ></canvas>
+    <div class="relative z-10 max-w-(--breakpoint-xl) mx-auto px-8 md:px-16">
+      <h2 class="text-3xl md:text-4xl font-bold">{t("newYear.stepsTitle")}</h2>
+
+      <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mt-12">
+        {steps.map((step) => (
+          <li class="flex flex-col">
+            <span
+              class="hero-text font-black text-8xl md:text-9xl leading-none"
+              aria-hidden="true"
+            >
+              {step.n}
+            </span>
+            <h3 class="mt-4 text-xl font-semibold text-gray-100">
+              {step.title}
+            </h3>
+            <p class="mt-2 text-gray-400">
+              <Trans t={step.text}>
+                <a
+                  href={getLocalizedPath(lang, "/download")}
+                  class="text-accent-300 hover:text-accent-400"
+                />
+                <a
+                  href="https://wiki.ultramarine-linux.org/en/setup/installation/"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-accent-300 hover:text-accent-400"
+                />
+                <a
+                  href="https://github.com/FyraLabs/moonshot/releases"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-accent-300 hover:text-accent-400"
+                />
+                <a
+                  href="https://wiki.ultramarine-linux.org/en/setup/requirements/"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-accent-300 hover:text-accent-400"
+                />
+              </Trans>
+            </p>
+            {step.n === 2 && (
+              <a
+                href={getLocalizedPath(lang, "/download")}
+                data-fireworks-link
+                class="self-start inline-flex flex-row gap-2 items-center mt-4 px-5 py-2 bg-accent-700 rounded-xl text-gray-50 hover:bg-accent-800 font-medium transition-colors"
+              >
+                <DownloadIcon />
+                {t("index.getUltramarine")}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="pb-24">
+    <FAQs items={faqs} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { Fireworks, enableFireworksLinks } from "../../utils/fireworks";
+
+  document
+    .querySelectorAll<HTMLCanvasElement>("canvas[data-fireworks]")
+    .forEach(
+      (canvas) =>
+        new Fireworks(canvas, {
+          interval:
+            canvas.dataset.fireworks === "calm" ? [1200, 2600] : undefined,
+        }),
+    );
+
+  enableFireworksLinks();
+
+  const nav = document.getElementById("nav");
+  const hero = document.getElementById("new-year-hero");
+  if (nav && hero) {
+    nav.classList.add("nav-autohide");
+    new IntersectionObserver(([entry]) =>
+      nav.classList.toggle("nav-shown", !entry.isIntersecting),
+    ).observe(hero);
+  }
+</script>
+
+<style>
+  :global(#nav.nav-autohide) {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    translate: 0 -100%;
+    transition: translate 0.3s ease;
+  }
+
+  :global(#nav.nav-autohide.nav-shown),
+  :global(#nav.nav-autohide:focus-within) {
+    translate: 0 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(#nav.nav-autohide) {
+      transition: none !important;
+    }
+  }
+
+  .hero-text {
+    background-image: url("/texture.avif");
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+</style>

@@ -162,6 +162,7 @@ const DownloadLinks = ({
       <a
         className="flex flex-row gap-2 items-center justify-center px-3 sm:px-4 md:px-6 py-2 bg-accent-700 rounded-xl text-gray-50 hover:bg-accent-800 transition-colors w-full text-sm sm:text-base"
         href={getLocalizedPath(lang, thankYouLink)}
+        data-fireworks-link
       >
         <DownloadIcon />
         <span className="font-medium">{t("downloadLinks.download")}</span>
