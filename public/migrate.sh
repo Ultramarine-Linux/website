@@ -152,8 +152,7 @@ if [ "$(rpm -qa ultramarine-logos | head -c1 | wc -c)" -eq 0 ]; then
 fi
 
 echo "Adding DNF defaults..."
-echo max_parallel_downloads=20 >> /etc/dnf/dnf.conf
-echo defaultyes=True >> /etc/dnf/dnf.conf
+printf "max_parallel_downloads=20 \ndefaultyes=True\n" | sudo tee /etc/dnf/dnf.conf
 
 echo
 echo
